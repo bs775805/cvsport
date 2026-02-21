@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cv-green: #00FF00;
+  --color-cv-green-dark: #00CC00;
+  --color-cv-dark: #121212;
+
+  --color-app-bg: var(--bg-color);
+  --color-app-surface: var(--surface-color);
+  --color-app-text: var(--text-color);
+  --color-app-text-muted: var(--text-muted-color);
+  --color-app-border: var(--border-color);
+}
+
+:root {
+  --bg-color: #F8F9FA;
+  --surface-color: #FFFFFF;
+  --text-color: #111827; /* Texto bem escuro para ler bem */
+  --text-muted-color: #6B7280;
+  --border-color: #E5E7EB;
+}
+
+.dark {
+  --bg-color: #0A0A0A;
+  --surface-color: #161616;
+  --text-color: #F9FAFB;
+  --text-muted-color: #9CA3AF;
+  --border-color: #262626;
+}
+
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-app-text);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* Estilo para Inputs do Admin */
+@utility admin-input {
+  background-color: var(--color-app-bg);
+  border: 2px solid var(--color-app-border);
+  border-radius: 1rem;
+  padding: 0.8rem 1.2rem;
+  color: var(--color-app-text);
+  width: 100%;
+  outline: none;
+  font-weight: 600;
+  transition: all 0.2s;
+  &:focus { border-color: var(--color-cv-green); background-color: white; }
+}
+
+/* Botão Premium */
+@utility cv-button {
+  background-color: var(--color-cv-green);
+  color: #000000;
+  font-weight: 900;
+  padding: 1.2rem;
+  border-radius: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  &:hover { transform: scale(1.02); background-color: var(--color-cv-green-dark); box-shadow: 0 10px 20px rgba(0,255,0,0.2); }
+}

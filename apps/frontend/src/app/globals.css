@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cores Fixas */
+  --color-cv-green: #00FF00;
+  --color-cv-green-dark: #00CC00;
+  --color-cv-dark: #121212;
+
+  /* Variáveis Semânticas (Mudam com o Tema) */
+  --color-app-bg: var(--bg-color);
+  --color-app-surface: var(--surface-color);
+  --color-app-text: var(--text-color);
+  --color-app-text-muted: var(--text-muted-color);
+  --color-app-border: var(--border-color);
+}
+
+/* MODO CLARO */
+:root {
+  --bg-color: #F5F5F5;
+  --surface-color: #FFFFFF;
+  --text-color: #121212;
+  --text-muted-color: #9CA3AF;
+  --border-color: #F0F0F0;
+}
+
+/* MODO ESCURO */
+.dark {
+  --bg-color: #0A0A0A;
+  --surface-color: #121212;
+  --text-color: #F5F5F5;
+  --text-muted-color: #6B7280;
+  --border-color: #1E1E1E;
+}
+
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-app-text);
+  transition: background-color 0.3s, color 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Utilitários Globais */
+@utility cv-card {
+  background-color: var(--color-app-surface);
+  border-radius: 2.5rem;
+  border: 1px solid var(--color-app-border);
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+
+@utility cv-button {
+  background-color: var(--color-cv-green);
+  color: #000000;
+  font-weight: 900;
+  padding: 0.8rem 1.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  &:hover { transform: scale(1.02); background-color: var(--color-cv-green-dark); }
+}
+
+/* Esconder barra de scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
